@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSKYNAShoes - Koleksi Sepatu Terbaik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variabel Warna (Biru Muda & Navy) */
+        :root {
+            --color-primary: #1ba7e9; /* Biru terang/Azure untuk header dan tombol utama */
+            --color-secondary: #007bb6; /* Biru sedang untuk kategori/aksen */
+            --color-background: #f4f8ff; /* Latar belakang sangat terang */ 
+            --color-text: #2c3e50; /* Navy gelap untuk teks utama */
+            --color-light-text: #7f8c8d; /* Abu-abu untuk teks ringan */
+            --color-border: #c9e6f5; /* Perbatasan yang sangat ringan */
+            --color-success: #28a745; /* Hijau untuk WhatsApp */
+        }
+        /* Gaya Dasar Global */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #fff;
+            color: #1ba7e9;
+            padding: 15px 40px;
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1ba7e9; 
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: nowrap;
+        }
+
+        nav a {
+            color: var(--color-text); 
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 16px;
+            }
+            nav {
+                gap: 10px;
+            }
+            nav a {
+                font-size: 0.95em;
+            }
+        }
+
+        /* HERO */
+        .hero-container {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--color-background);
+        }
+
+        .hero-title {
+            font-size: 2.6em;
+            margin: 0 0 10px;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05em;
+            margin: 0;
+            color: var(--color-text);
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 1.6em; }
+            .hero-subtitle { font-size: 0.95em; }
+        }
+
+        /* ================= ABOUT SECTION STYLING (Keunggulan) ================= */
+        .keunggulan-section {
+            padding: 40px 0;
+        }
+        .about-main-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .about-image {
+            flex: 0 0 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 992px) {
+            .about-image {
+                flex: 0 0 220px;
+            }
+            .about-image img {
+                max-width: 220px;
+                margin: 0 auto;
+            }
+            .about-main-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-text h2 {
+                text-align: center;
+            }
+            .about-usp {
+                justify-content: center;
+            }
+            .about-vimi-container {
+                flex-direction: column;
+            }
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            text-align: left;
+            font-size: 2.2em;
+            color: var(--color-primary);
+        }
+
+        .about-text p {
+            line-height: 1.6;
+            color: var(--color-text);
+            margin-bottom: 15px;
+        }
+
+        .about-usp {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .usp-item {
+            display: flex;
+            align-items: center;
+            width: 45%; 
+            color: var(--color-success);
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .usp-item i {
+            margin-right: 8px;
+        }
+
+        .about-vimi-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 20px 20px 50px;
+        }
+
+        .vimi-box {
+            flex: 1;
+            background-color: #fff; 
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        .vimi-box h3 {
+            font-size: 1.5em;
+            color: var(--color-secondary);
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .vimi-box i {
+            font-size: 2em;
+            color: var(--color-primary);
+        }
+
+        .vimi-list {
+            text-align: left;
+            margin-top: 15px;
+            padding-left: 0;
+        }
+
+        .vimi-list li {
+            list-style: none;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            color: var(--color-text);
+        }
+
+        .vimi-list li i {
+            color: var(--color-success);
+            margin-right: 5px;
+            font-size: 1em;
+        }
+
+        @media (max-width: 576px) {
+            .usp-item {
+                width: 100%; 
+                justify-content: flex-start;
+            }
+            .about-image img {
+                max-width: 160px;
+            }
+        }
+
+        /* ================= PRODUK CARD ================= */
+        .products-section {
+            padding: 40px 0;
+            background-color: #fff; 
+            min-height: 70vh;
+        }
+
+        .products-section h2 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: var(--color-text);
+        }
+
+        .product-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            width: 300px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+        
+        .product-category {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .card-content h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--color-text);
+        }
+
+        .card-content .description {
+            font-size: 0.9em;
+            color: var(--color-light-text);
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .card-content .price {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+
+        .btn-detail {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background-color: var(--color-success);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-detail:hover {
+            background-color: #1e7e34;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: var(--color-text);
+            color: white;
+            padding: 30px 50px 10px;
+            margin-top: 50px;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1100px;
+            margin: 0 auto 20px;
+            padding-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-logo, .footer-contact {
+            width: 45%;
+        }
+
+        .footer-info h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .footer-info p {
+            font-size: 0.9em;
+            color: #c0d8c0;
+            line-height: 1.5;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.8em;
+            color: #c0d8c0;
+            padding-top: 10px;
+            border-top: 1px solid #4a6781;
+        }
+
+        /* RESPONSIVE FOOTER */
+        @media (max-width: 768px) {
+            .footer-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-logo, .footer-contact {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* ================= DETAIL PRODUK STYLING ================= */
+
+        .product-page {
+            padding-top: 40px;
+            min-height: 70vh; 
+        }
+
+        .breadcrumb {
+            color: var(--color-light-text);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb:hover {
+            color: var(--color-primary);
+        }
+
+        .product-detail {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .product-image {
+            flex: 1;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-info {
+            flex: 1;
+            padding-top: 10px;
+        }
+
+        .product-info h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+
+        .price-detail {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 30px;
+        }
+
+        .section-box {
+            margin-bottom: 25px;
+        }
+
+        .section-box h2 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-primary);
+        }
+
+        .btn-whatsapp {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            background-color: var(--color-success);
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            color: var(--color-primary); 
+            text-decoration: none;
+            font-size: 1em;
+            border: 1px solid var(--color-primary); 
+            border-radius: 5px;
+        }
+        
+        /* RESPONSIVE DETAIL */
+        @media (max-width: 768px) {
+            .product-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .product-card {
+                width: 90%;
+            }
+            .product-detail {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .product-image img {
+                max-height: 300px;
+            }
+        }
+        
+        /* ================= NAVIGASI CSS MURNI (:TARGET) DIPERBARUI ================= */
+
+        /* Sembunyikan semua section utama secara default */
+        #home-section, #products-page, #contact-section, #detail1, #detail2, #detail3, #detail4, #detail5, #detail6{
+            display: none;
+        }
+        
+        /* Tampilkan home secara default jika tidak ada hash */
+        html:not(:target) #home-section {
+            display: block; 
+        }
+
+        /* Tampilkan elemen yang ID-nya cocok dengan hash di URL (:target) */
+        #home-section:target, 
+        #products-page:target,
+        #contact-section:target, 
+        #detail1:target, 
+        #detail2:target, 
+        #detail3:target,
+        #detail4:target,
+        #detail5:target,
+        #detail6:target {
+             display: block;
+        }
+        
+        /* Sembunyikan semua section lain jika salah satu target aktif */
+        :target ~ #home-section,
+        :target ~ #products-page,
+        :target ~ #contact-section,
+        :target ~ #detail1,
+        :target ~ #detail2,
+        :target ~ #detail3,
+        :target ~ #detail4,
+        :target ~ #detail5,
+        :target ~ #detail6 {
+            display: none;
+        }
+        
+        /* Tampilkan section yang ditargetkan */
+        #home-section:target, 
+        #products-page:target,
+        #contact-section:target, 
+        #detail1:target, 
+        #detail2:target, 
+        #detail3:target,
+        #detail4:target,
+        #detail5:target,
+        #detail6:target{
+            display: block !important; 
+        }
+        
+        /* Navigasi kembali */
+        .breadcrumb-back {
+            color: var(--color-light-text);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .breadcrumb-back:hover {
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>RSKYNAShoes</h1>
+        <nav>
+            <a href="#home-section">Beranda</a> 
+            <a href="tntang.html">Tentang Kami</a>
+        </nav>
+    </header>
+
+    <div id="home-section">
+        
+        <div class="container hero-container">
+            <h1 class="hero-title">TINGKATKAN GAYA ANDA dengan RSKYNAShoes 👟</h1>
+            <p class="hero-subtitle">Temukan sepatu stylish, nyaman, dan berkualitas yang menjadi langkah awal kepercayaan diri Anda.</p>
+        </div>
+
+        <section id="keunggulan-section" class="keunggulan-section container">
+            <div class="about-main-content">
+                <div class="about-image">
+                    <img src="https://i.pinimg.com/736x/3c/63/d8/3c63d8f2a329e7d7fa46c7a2dc0f5e3a.jpg" alt="Sepatu Kualitas Tinggi">
+                </div>
+                <div class="about-text">
+                    <h2>Mengapa Memilih RSKYNAShoes? ⭐️</h2>
+                    <p><strong>RSKYNAShoes</strong> bukan hanya sekadar toko sepatu. Kami adalah mitra Anda dalam melangkah. Kami berdedikasi untuk memberikan pengalaman belanja terbaik dengan fokus pada kualitas tanpa kompromi, harga transparan, dan pelayanan yang memuaskan.</p>
+                    <p>Sejak <strong>5 tahun</strong> lalu, kami telah dipercaya ribuan pelanggan di seluruh Indonesia. Komitmen kami adalah memastikan Anda mendapatkan sepatu yang sempurna—tahan lama, trendi, dan sangat nyaman di kaki Anda.</p>
+                    
+                    <div class="about-usp">
+                        <div class="usp-item"><i class="fas fa-check-circle"></i> Jaminan Originalitas 100%: Hanya menjual produk asli.</div>
+                        <div class="usp-item"><i class="fas fa-check-circle"></i> Harga Terbaik: Dapatkan alas kaki premium tanpa menguras dompet.</div>
+                        <div class="usp-item"><i class="fas fa-check-circle"></i> Pilihan Terkurasi: Koleksi sepatu yang selalu mengikuti tren terkini.</div>
+                        <div class="usp-item"><i class="fas fa-check-circle"></i> Garansi Tukar Ukuran: Tidak pas? Kami bantu tukar dalam 30 hari!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-vimi-container">
+                <div class="vimi-box">
+                    <i class="fas fa-medal"></i>
+                    <h3>Kualitas Terjamin</h3>
+                    <p>Setiap pasang sepatu telah melalui pengecekan ketat (Quality Control) untuk memastikan material, jahitan, dan ketahanannya siap menemani aktivitas harian Anda. Kami hanya memilih yang terbaik.</p>
+                </div>
+
+                <div class="vimi-box">
+                    <i class="fas fa-truck-fast"></i>
+                    <h3>Layanan Cepat & Aman</h3>
+                    <ul class="vimi-list">
+                        <li><i class="fas fa-angle-right"></i> Pengiriman kilat ke seluruh Indonesia.</li>
+                        <li><i class="fas fa-angle-right"></i> Gratis biaya pengiriman untuk wilayah tertentu.</li>
+                        <li><i class="fas fa-angle-right"></i> Tim customer service yang ramah dan siap membantu 24/7.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <div class="container" style="text-align: center; padding-bottom: 40px;">
+            <a href="#products-page" class="btn btn-primary btn-lg" style="background-color: var(--color-primary); border: none;">Lihat Semua Koleksi Produk →</a>
+        </div>
+    </div> 
+    <section id="products-page" class="products-section container">
+       
+        <h2>Koleksi Sepatu Pilihan Kami</h2>
+        <div class="product-list">
+
+            <div class="product-card">
+                <img src="https://i.pinimg.com/1200x/b6/1d/18/b61d1837a8a99f28cade3165e4c17448.jpg" alt="Sneakers Merah Putih">
+                <div class="card-content">
+                    <span class="product-category">Sneakers Pria</span>
+                    <h3>Flash Runner 5000</h3>
+                    <p class="price">Rp550.000</p>
+                    <p class="description">Sepatu lari ringan dengan bantalan responsif MaxAir.</p>
+                    <a href="#detail1" class="btn-detail">Lihat Detail</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.pinimg.com/1200x/80/36/fb/8036fbc178514a7a3d24b7e05374ba9b.jpg" alt="Heels Hitam Elegan">
+                <div class="card-content">
+                    <span class="product-category">High Heels Wanita</span>
+                    <h3>Elegance Stiletto</h3>
+                    <p class="price">Rp270.000</p>
+                    <p class="description">Heels hitam klasik 10 cm, sempurna untuk acara formal.</p>
+                    <a href="#detail2" class="btn-detail">Lihat Detail</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.pinimg.com/736x/c4/61/73/c461739514fed4a89119f31fbad82427.jpg" alt="Boots Kulit Pria">
+                <div class="card-content">
+                    <span class="product-category">Boots Pria</span>
+                    <h3>Leather Tough Boots</h3>
+                    <p class="price">Rp800.000</p>
+                    <p class="description">Boots kulit asli, tahan lama, untuk gaya kasual dan petualangan.</p>
+                    <a href="#detail3" class="btn-detail">Lihat Detail</a>
+                </div>
+            </div>
+             <div class="product-card">
+                <img src="https://i.pinimg.com/1200x/f1/49/4e/f1494eb406c57527c0fe3e4943f99496.jpg" alt="Casual Slip-On">
+                <div class="card-content">
+                    <span class="product-category">Slip-On Unisex</span>
+                    <h3>Comfort Casual Loafer</h3>
+                    <p class="price">Rp800.000</p>
+                    <p class="description">Sepatu slip-on yang ringan dan nyaman untuk pemakaian sehari-hari.</p>
+                    <a href="#detail4" class="btn-detail">Lihat Detail</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://i.pinimg.com/736x/da/de/9a/dade9afe91ba397e86da9cca841942c8.jpg" alt="Running Shoes">
+                <div class="card-content">
+                    <span class="product-category">Sneakers Wanita</span>
+                    <h3>Breeze Run Pro - Pink Cloud</h3>
+                    <p class="price">Rp699.000</p>
+                    <p class="description">Sepatu lari berbahan rajut sirkulasi udara optimal.</p>
+                    <a href="#detail5" class="btn-detail">Lihat Detail</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://i.pinimg.com/1200x/dc/f6/08/dcf608e5127a3d77bdde00d599329ccb.jpg" alt="Formal Shoes">
+                <div class="card-content">
+                    <span class="product-category">Sepatu Formal</span>
+                    <h3>Deluxe Derby Brown - Executive</h3>
+                    <p class="price">Rp800.000</p>
+                    <p class="description">Sepatu formal kulit glossy, wajib untuk acara penting.</p>
+                    <a href="#detail6" class="btn-detail">Lihat Detail</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <div id="contact-section">
+    <section id="contact-section" class="product-page container">
+        <a href="#home-section" class="breadcrumb-back">← Kembali ke Halaman Utama</a>
+        <div style="padding: 20px; text-align: center; max-width: 600px; margin: 0 auto; background: var(--color-background); border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <h2>Hubungi Kami 📞</h2>
+            <p style="font-size: 1.1em; color: var(--color-text);">Kami siap membantu Anda menemukan sepatu yang sempurna! Hubungi tim layanan pelanggan kami melalui:</p>
+            <div class="section-box">
+                <a href="https://wa.me/6281234567890" target="_blank" class="btn-whatsapp" style="margin-bottom: 25px;"><i class="fab fa-whatsapp"></i> Chat via WhatsApp</a>
+            </div>
+            <div class="section-box">
+                <h3 style="color: var(--color-secondary); font-size: 1.2em;">Informasi Kontak</h3>
+                <p><strong>Nomor WhatsApp:</strong> +62 812-3456-7890</p>
+                <p><strong>Alamat Showroom:</strong> Jl. Gaya No. 123, Jakarta, Indonesia</p>
+                <p><strong>Jam Operasional:</strong> Senin - Jumat (09:00 - 17:00 WIB)</p>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <div id="detail1" class="product-page container">
+        <a href="#products-page" class="breadcrumb">← Kembali ke Daftar Produk</a>
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="https://i.pinimg.com/1200x/b6/1d/18/b61d1837a8a99f28cade3165e4c17448.jpg" alt="Sneakers Merah Putih">
+            </div>
+            <div class="product-info">
+                <h1>Flash Runner 5000</h1>
+                <span class="product-category">Sneakers Pria</span>
+                <p class="price-detail">Rp550.000</p>
+                <div class="section-box">
+                    <h2>Deskripsi</h2>
+                    <p>Sepatu lari ringan dengan bantalan responsif MaxAir. Kombinasi warna merah dan putih yang mencolok, cocok untuk aktivitas lari atau gaya kasual yang energik.</p>
+                </div>
+                <div class="section-box">
+                    <h2>Spesifikasi & Ukuran</h2>
+                    <ul>
+                        <li>Bahan: Rajutan Jaring (Mesh) & Sintetis</li>
+                        <li>Outsole: Rubber Anti-Slip</li>
+                        <li>Tersedia Ukuran: 39 - 44</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/6281234567890?text=Halo%20RSKYNAShoes,%20saya%20tertarik%20dengan%20Flash%20Runner%205000%20(Rp750.000)%20di%20ukuran%20..." target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+                <a href="#products-page" class="btn-back">Lihat Produk Lain</a>
+            </div>
+        </div>
+    </div>
+    
+    <div id="detail2" class="product-page container">
+        <a href="#products-page" class="breadcrumb">← Kembali ke Daftar Produk</a>
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="https://i.pinimg.com/1200x/80/36/fb/8036fbc178514a7a3d24b7e05374ba9b.jpg" alt="Heels Hitam Elegan">
+            </div>
+            <div class="product-info">
+                <h1>Elegance Stiletto</h1>
+                <span class="product-category">High Heels Wanita</span>
+                <p class="price-detail">Rp270.000</p>
+                <div class="section-box">
+                    <h2>Deskripsi</h2>
+                    <p>Heels hitam klasik 10 cm dengan sentuhan elegan, sempurna untuk acara formal, pesta, atau penampilan profesional.</p>
+                </div>
+                <div class="section-box">
+                    <h2>Spesifikasi & Ukuran</h2>
+                    <ul>
+                        <li>Tinggi Hak: 10 cm</li>
+                        <li>Bahan: Kulit Sintetis Premium</li>
+                        <li>Tersedia Ukuran: 36 - 40</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/6281234567890?text=Halo%20RSKYNAShoes,%20saya%20tertarik%20dengan%20Elegance%20Stiletto%20(Rp580.000)%20di%20ukuran%20..." target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+                <a href="#products-page" class="btn-back">Lihat Produk Lain</a>
+            </div>
+        </div>
+    </div>
+    
+    <div id="detail3" class="product-page container">
+        <a href="#products-page" class="breadcrumb">← Kembali ke Daftar Produk</a>
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="https://i.pinimg.com/736x/c4/61/73/c461739514fed4a89119f31fbad82427.jpg" alt="Boots Kulit Pria">
+            </div>
+            <div class="product-info">
+                <h1>Leather Tough Boots</h1>
+                <span class="product-category">Boots Pria</span>
+                <p class="price-detail">Rp800.000</p>
+                <div class="section-box">
+                    <h2>Deskripsi</h2>
+                    <p>Boots kulit asli yang tangguh dan tahan lama, dirancang untuk gaya kasual, riding, dan berbagai petualangan.</p>
+                </div>
+                <div class="section-box">
+                    <h2>Spesifikasi & Ukuran</h2>
+                    <ul>
+                        <li>Bahan: 100% Kulit Sapi Asli</li>
+                        <li>Outsole: Karet Tebal dengan Traksi Tinggi</li>
+                        <li>Tersedia Ukuran: 40 - 45</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/6281234567890?text=Halo%20RSKYNAShoes,%20saya%20tertarik%20dengan%20Leather%20Tough%20Boots%20(Rp999.000)%20di%20ukuran%20..." target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+                <a href="#products-page" class="btn-back">Lihat Produk Lain</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail4" class="product-page container">
+        <a href="#products-page" class="breadcrumb">← Kembali ke Daftar Produk</a>
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="https://i.pinimg.com/1200x/f1/49/4e/f1494eb406c57527c0fe3e4943f99496.jpg" alt="heels">
+            </div>
+            <div class="product-info">
+                <h1>Comfort Casual Loafer</h1>
+                <span class="product-category">Slip-On</span>
+                <p class="price-detail">Rp800.000</p>
+                <div class="section-box">
+                    <h2>Deskripsi</h2>
+                    <p>Loafers kulit premium dengan aksen horsebit emas. Tersedia dalam 3 warna elegan (Hitam, Cokelat, Beige) untuk gaya kasual hingga semi-formal.</p>
+                </div>
+                <div class="section-box">
+                    <h2>Spesifikasi & Ukuran</h2>
+                    <ul>
+                        <li>Bahan: Kulit Sintetis Premium Halus.</li>
+                        <li> Outsole: Karet Fleksibel. Tersedia Warna: Hitam, Cokelat, dan Beige.</li>
+                        <li>Tersedia Ukuran: 36 - 41</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/6281234567890?text=Halo%20RSKYNAShoes,%20saya%20tertarik%20dengan%20Leather%20Tough%20Boots%20(Rp999.000)%20di%20ukuran%20..." target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+                <a href="#products-page" class="btn-back">Lihat Produk Lain</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail5" class="product-page container">
+        <a href="#products-page" class="breadcrumb">← Kembali ke Daftar Produk</a>
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="https://i.pinimg.com/736x/da/de/9a/dade9afe91ba397e86da9cca841942c8.jpg" alt="sneakers">
+            </div>
+            <div class="product-info">
+                <h1>Breeze Run Pro - Pink Cloud</h1>
+                <span class="product-category">Sneakers Wanita</span>
+                <p class="price-detail">Rp699.000</p>
+                <div class="section-box">
+                    <h2>Deskripsi</h2>
+                    <p>Sepatu lari ultra-ringan dengan desain rajutan (knit) yang breathable. Bantalan empuk untuk performa lari maksimal dan gaya sporty sehari-hari. Warna putih-pink yang lembut dan trendi.</p>
+                </div>
+                <div class="section-box">
+                    <h2>Spesifikasi & Ukuran</h2>
+                    <ul>
+                        <li>Bahan: Rajutan Tekstil Aerodinamis.</li>
+                        <li>Midsole: EVA Foam Ultra-Empuk. Fitur: Tali tarik di belakang.</li>
+                        <li>Tersedia Ukuran: 37 - 42</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/6281234567890?text=Halo%20RSKYNAShoes,%20saya%20tertarik%20dengan%20Leather%20Tough%20Boots%20(Rp999.000)%20di%20ukuran%20..." target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+                <a href="#products-page" class="btn-back">Lihat Produk Lain</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail6" class="product-page container">
+        <a href="#products-page" class="breadcrumb">← Kembali ke Daftar Produk</a>
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="https://i.pinimg.com/1200x/dc/f6/08/dcf608e5127a3d77bdde00d599329ccb.jpg" alt="Boots Kulit Pria">
+            </div>
+            <div class="product-info">
+                <h1>Deluxe Derby Brown - Executive</h1>
+                <span class="product-category">Formal Pria</span>
+                <p class="price-detail">Rp800.000</p>
+                <div class="section-box">
+                    <h2>Deskripsi</h2>
+                    <p>Sepatu Derby formal berwarna coklat tua (espresso) dengan finishing kulit mengkilap. Desain klasik dan elegan, sempurna untuk pertemuan bisnis dan acara resmi.</p>
+                </div>
+                <div class="section-box">
+                    <h2>Spesifikasi & Ukuran</h2>
+                    <ul>
+                        <li>Bahan: Kulit Sintetis Premium dengan Lapisan Mengkilap. Sol: Karet Anti-Slip. Gaya: Derby (tali terbuka).</li>
+                        <li>Outsole: Karet Tebal dengan Traksi Tinggi</li>
+                        <li>Tersedia Ukuran: 39 - 44</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/6281234567890?text=Halo%20RSKYNAShoes,%20saya%20tertarik%20dengan%20Leather%20Tough%20Boots%20(Rp999.000)%20di%20ukuran%20..." target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+                <a href="#products-page" class="btn-back">Lihat Produk Lain</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <h3>RSKYNAShoes</h3>
+                    <p>Menyediakan berbagai jenis sepatu stylish berkualitas tinggi.</p>
+                </div>
+                <div class="footer-contact">
+                    <h3>Kontak</h3>
+                    <p>WhatsApp: +62 812-3456-7890</p>
+                    <p>Alamat: Jl. Gaya No. 123, Jakarta</p>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2025 RSKYNAShoes. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
